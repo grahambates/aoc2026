@@ -2,40 +2,40 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MAX_NUMBERS 2048
+#define MAX_ID 1000
 
 int main() {
-  int numbers[MAX_NUMBERS];
-  int frequencies[MAX_NUMBERS] = {0};
-  int i = 0;
+  int frequencies[MAX_ID] = {0};
 
   FILE *fd = fopen("input.txt", "r");
   char buffer[8];
 
   while (fgets(buffer, sizeof(buffer), fd)) {
-    numbers[i++] = atoi(buffer);
+    int num = atoi(buffer);
+    frequencies[num]++;
   }
 
-  int num_count = i;
-  for (int i = 0; i < num_count; i++) {
-    frequencies[numbers[i]]++;
-  }
+  // Assumes ID 0 is not used
+  int top[] = {0, 0, 0};
+  frequencies[0] = INT_MAX;
 
-  int output = 1;
-
-  for (int j = 0; j < 3; j++) {
-    int min = INT_MAX;
-    int min_key = 0;
-    for (int i = 0; i < num_count; i++) {
-      if (frequencies[i] > 0 && frequencies[i] < min) {
-        min = frequencies[i];
-        min_key = i;
-      }
+  for (int i = 0; i < MAX_ID; i++) {
+    int f = frequencies[i];
+    if (f == 0)
+      continue;
+    if (f < frequencies[top[0]]) {
+      top[2] = top[1];
+      top[1] = top[0];
+      top[0] = i;
+    } else if (f < frequencies[top[1]]) {
+      top[2] = top[1];
+      top[1] = i;
+    } else if (f < frequencies[top[2]]) {
+      top[2] = i;
     }
-    output *= min_key;
-    frequencies[min_key] = INT_MAX;
   }
 
+  int output = top[0] * top[1] * top[2];
   printf("%d\n", output);
 
   return 1;
