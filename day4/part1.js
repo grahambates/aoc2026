@@ -10,12 +10,12 @@ let total = 0;
 for (const line of lines) {
   const l = line.length;
   console.log(line.join(""));
-  for (let i = 1; i <= l; i++) {
-    let pattern = line.slice(0, i);
-    let j;
+  for (let i = 0; i < l; i++) {
+    const patLen = i + 1;
+    let pattern = line.slice(0, patLen);
     let match = true;
-    for (j = 0; j < l; j++) {
-      const k = j % pattern.length;
+    for (let j = 0; j < l; j++) {
+      const k = j % patLen;
       if (line[j] !== pattern[k] && line[j] !== "?") {
         if (pattern[k] === "?") {
           pattern[k] = line[j];
@@ -26,8 +26,8 @@ for (const line of lines) {
       }
     }
     if (match) {
-      console.log("   found pattern " + pattern.join("") + ": " + i);
-      total += i;
+      console.log("   found pattern " + pattern.join("") + ": " + patLen);
+      total += patLen;
       break;
     }
   }
