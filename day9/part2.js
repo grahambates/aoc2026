@@ -220,7 +220,7 @@ function findLoop() {
   // Step back to previous cell and try next candidate
   // when all candidates are exhausted, step back another level
   const validCandidates = [];
-  for (i = 0; i < unknowns.length; ) {
+  for (let i = 0; i < unknowns.length; ) {
     console.log(`${i}:`);
     const { x, y } = unknowns[i];
     if (!validCandidates[i]) {
