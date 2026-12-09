@@ -172,6 +172,7 @@ for (let i = 2; i <= dist; i++) {
   }
 }
 
+// Add bias to match references
 function getCoord(k) {
   const n = nodes[k];
   let x = n.coord[0] + 40;
@@ -179,7 +180,10 @@ function getCoord(k) {
   return `(${x},${y})`;
 }
 
+// Verify reference examples
 console.log(getCoord("1"));
 console.log(getCoord("2"));
 console.log(getCoord("3"));
+
+// Print result
 console.log(getCoord("2026"));
