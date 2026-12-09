@@ -27,11 +27,7 @@ do {
       } else {
         let a = grid[y - 1][x];
         if (a !== ".") {
-          if (["#", "-", "L", "J"].includes(a)) {
-            u = false;
-          } else if (["|", "F", "7"].includes(a)) {
-            u = true;
-          }
+          u = ["|", "F", "7"].includes(a);
         }
       }
 
@@ -41,11 +37,7 @@ do {
       } else {
         let a = grid[y][x - 1];
         if (a !== ".") {
-          if (["#", "|", "J", "7"].includes(a)) {
-            l = false;
-          } else if (["-", "F", "L"].includes(a)) {
-            l = true;
-          }
+          l = ["-", "F", "L"].includes(a);
         }
       }
 
@@ -55,11 +47,7 @@ do {
       } else {
         let a = grid[y + 1][x];
         if (a !== ".") {
-          if (["#", "-", "F", "7"].includes(a)) {
-            d = false;
-          } else if (["|", "L", "J"].includes(a)) {
-            d = true;
-          }
+          d = ["|", "L", "J"].includes(a);
         }
       }
 
@@ -69,11 +57,7 @@ do {
       } else {
         let a = grid[y][x + 1];
         if (a !== ".") {
-          if (["#", "|", "F", "L"].includes(a)) {
-            r = false;
-          } else if (["-", "J", "7"].includes(a)) {
-            r = true;
-          }
+          r = ["-", "J", "7"].includes(a);
         }
       }
 
