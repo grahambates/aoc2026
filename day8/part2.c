@@ -6,7 +6,7 @@
 
 const char seed[] = "qwdbpkgr";
 const uint64_t start = 1614;
-const uint64_t len = 16;
+const int len = 16;
 
 const size_t seed_end = sizeof seed - 2;
 
